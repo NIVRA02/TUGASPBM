@@ -19,7 +19,7 @@ class _HalamanTambahProdukState extends State<HalamanTambahProduk> {
   bool _loading = false;
 
   Future<void> _simpanProduk() async {
-    // Validasi kosong
+
     if (_nameCtrl.text.isEmpty || _priceCtrl.text.isEmpty || _descCtrl.text.isEmpty) {
       showNeonSnack(context, 'ERR: FORM INCOMPLETE', red);
       return;
@@ -39,17 +39,17 @@ class _HalamanTambahProdukState extends State<HalamanTambahProduk> {
         },
         body: jsonEncode({
           'name': _nameCtrl.text,
-          'price': int.tryParse(_priceCtrl.text) ?? 0, // Konversi ke angka
+          'price': int.tryParse(_priceCtrl.text) ?? 0,
           'description': _descCtrl.text,
         }),
       );
 
       if (!mounted) return;
 
-      // Jika berhasil (201 Created atau 200 OK)
+
       if (res.statusCode == 201 || res.statusCode == 200) {
         showNeonSnack(context, 'SYS: RECORD ADDED SUCCESSFULLY', green);
-        // Kembali ke halaman sebelumnya dan bawa sinyal "true" (sukses)
+
         Navigator.pop(context, true);
       } else {
         showNeonSnack(context, 'ERR: SERVER REJECTED (${res.statusCode})', red);
@@ -74,7 +74,7 @@ class _HalamanTambahProdukState extends State<HalamanTambahProduk> {
     ),
     body: Stack(
       children: [
-        Positioned.fill(child: CustomPaint(painter: GridPainter())), // Background Grid
+        Positioned.fill(child: CustomPaint(painter: GridPainter())),
         SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: NeonCard(
